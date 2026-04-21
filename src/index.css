@@ -1,0 +1,138 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap");
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: rmlight --default, rmdark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "rmlight";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #f1ede6;
+  --color-base-200: #e8e3d9;
+  --color-base-300: #d8d2c5;
+  --color-base-content: #121212;
+  --color-primary: #0a0a0a;
+  --color-primary-content: #f1ede6;
+  --color-secondary: #8a7a5c;
+  --color-secondary-content: #f1ede6;
+  --color-accent: #8a1a1a;
+  --color-accent-content: #f1ede6;
+  --color-neutral: #0a0a0a;
+  --color-neutral-content: #f1ede6;
+  --radius-box: 0;
+  --radius-field: 0;
+  --radius-selector: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "rmdark";
+  color-scheme: dark;
+  --color-base-100: #0a0a0a;
+  --color-base-200: #121212;
+  --color-base-300: #1c1c1c;
+  --color-base-content: #f1ede6;
+  --color-primary: #f1ede6;
+  --color-primary-content: #0a0a0a;
+  --color-secondary: #8a7a5c;
+  --color-secondary-content: #0a0a0a;
+  --color-accent: #b24040;
+  --color-accent-content: #f1ede6;
+  --color-neutral: #f1ede6;
+  --color-neutral-content: #0a0a0a;
+  --radius-box: 0;
+  --radius-field: 0;
+  --radius-selector: 0;
+}
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* Home-page panel snap — activated only at desktop widths and only when
+   the user has not requested reduced motion. Each .snap-panel is a
+   full viewport tall and snaps to the top of the scroll container. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html.snap-home {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  html.snap-home .snap-panel {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    padding-top: 5rem;
+  }
+  @media (min-width: 768px) {
+    html.snap-home .snap-panel {
+      padding-top: 6rem;
+    }
+  }
+  /* The last snap-panel can have the footer stacked after it — free
+     scroll resumes because there are no further snap points. */
+}
+
+.font-display { font-family: var(--font-sans); font-weight: 300; letter-spacing: 0.02em; }
+.font-italic { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  font-weight: 500;
+}
+
+.rm-link {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  padding-bottom: 6px;
+  border-bottom: 1px solid currentColor;
+  transition: gap 0.3s ease, letter-spacing 0.3s ease;
+}
+.rm-link:hover { gap: 16px; }
+
+.rm-nav-link {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+.rm-nav-link:hover { opacity: 0.6; }
+
+/* subtle grain overlay for hero-like blocks */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
